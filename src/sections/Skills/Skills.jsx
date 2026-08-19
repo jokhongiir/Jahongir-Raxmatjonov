@@ -32,7 +32,7 @@ const Skills = () => {
       <div className="skills-container">
         {/* Section Header */}
         <div className="skills-header skills-anim-1">
-          <span className="skills-number">02 — SKILLS</span>
+          <span className="skills-number">03 — SKILLS</span>
           <h2 className="skills-title">
             Technologies & Tools <br />
             <span className="highlight">I work with daily</span>

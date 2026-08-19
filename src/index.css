@@ -18,9 +18,10 @@
   scroll-behavior: smooth;
 }
 
+/* MUHIM O'ZGARISH: height: 100% o'rniga min-height: 100% qo'yildi */
 html, body, #root {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
@@ -45,10 +46,10 @@ html, body, #root {
    GLOBAL GLOW BACKGROUND (Barcha section'lar uchun)
    ================================---------- */
 .global-glow-bg {
-  position: fixed; /* MUHIM: absolute o'rniga fixed, shunda sahifa pastga aylanganda ham shoular joyida qoladi */
+  position: fixed; 
   inset: 0;
   pointer-events: none;
-  z-index: 0; /* Kontent ostida turishi uchun */
+  z-index: 0; 
   overflow: hidden;
 }
 
@@ -80,4 +81,13 @@ html, body, #root {
 @keyframes floatGlow {
   0% { transform: translateY(0) scale(1); opacity: 0.12; }
   100% { transform: translateY(-40px) scale(1.15); opacity: 0.22; }
+}
+/* Brauzer skrollini yashirish (Chrome, Safari, Opera va Edge) */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox uchun skrollni yashirish */
+* {
+  scrollbar-width: none;
 }

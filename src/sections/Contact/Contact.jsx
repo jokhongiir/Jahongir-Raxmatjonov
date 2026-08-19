@@ -60,7 +60,7 @@ const Contact = () => {
         {/* Main Card Wrapper */}
         <div className="contact-card-wrapper">
           <div className="contact-header contact-anim-1">
-            <span className="contact-number">04 — CONTACT</span>
+            <span className="contact-number">05 — CONTACT</span>
             <h2 className="contact-title">
               Let's build your next <span className="highlight">project together</span>?
             </h2>

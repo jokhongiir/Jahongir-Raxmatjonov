@@ -178,7 +178,7 @@ const About = () => {
       <div className="about-container">
         {/* Section Header */}
         <div className="about-header about-anim-1">
-          <span className="about-number">01 — ABOUT ME</span>
+          <span className="about-number">02 — ABOUT ME</span>
         </div>
 
         <div className="about-grid">

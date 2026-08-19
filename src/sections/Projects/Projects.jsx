@@ -79,7 +79,7 @@ const Projects = () => {
       <div className="projects-container">
         {/* Section Header */}
         <div className="projects-header projects-anim-1">
-          <span className="projects-number">03 — PROJECTS</span>
+          <span className="projects-number">04 — PROJECTS</span>
           <h2 className="projects-title">
             Featured <span className="highlight">Works</span>
           </h2>

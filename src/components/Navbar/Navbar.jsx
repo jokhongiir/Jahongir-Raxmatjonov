@@ -47,9 +47,11 @@ const Navbar = () => {
     <header className={`navbar-wrapper ${scrolled ? 'scrolled' : ''}`}>
       <nav className="floating-navbar">
         {/* Logo */}
-        <div className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span className="navbar-logo-text">&lt;Jahongir /&gt;</span>
-        </div>
+        <a href="#hero">
+          <div className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <span className="navbar-logo-text">&lt;Jahongir /&gt;</span>
+          </div>
+        </a>
 
         {/* Live Clock */}
         <div className="navbar-clock">
