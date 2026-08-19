@@ -1,12 +1,37 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Skills.css';
 
 const Skills = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="skills-section" id="skills">
+    <section 
+      className={`skills-section ${isVisible ? 'is-visible' : ''}`} 
+      id="skills"
+      ref={sectionRef}
+    >
       <div className="skills-container">
         {/* Section Header */}
-        <div className="skills-header">
+        <div className="skills-header skills-anim-1">
           <span className="skills-number">02 — SKILLS</span>
           <h2 className="skills-title">
             Technologies & Tools <br />
@@ -17,7 +42,7 @@ const Skills = () => {
         {/* Skills Cards Grid */}
         <div className="skills-grid">
           {/* Frontend Card */}
-          <div className="skill-card">
+          <div className="skill-card skills-anim-2">
             <h3 className="skill-category-title">Frontend & Frameworks</h3>
             <div className="skill-tags">
               <span className="skill-tag">HTML5</span>
@@ -40,7 +65,7 @@ const Skills = () => {
           </div>
 
           {/* Backend Card */}
-          <div className="skill-card">
+          <div className="skill-card skills-anim-3">
             <h3 className="skill-category-title">Backend & Databases</h3>
             <div className="skill-tags">
               <span className="skill-tag">Node.js</span>
@@ -61,7 +86,7 @@ const Skills = () => {
           </div>
 
           {/* Tooling & DevOps Card */}
-          <div className="skill-card">
+          <div className="skill-card skills-anim-4">
             <h3 className="skill-category-title">Tooling & DevOps</h3>
             <div className="skill-tags">
               <span className="skill-tag">Git</span>

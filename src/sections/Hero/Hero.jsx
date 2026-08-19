@@ -34,27 +34,27 @@ const Hero = () => {
     <section className="hero-section" id="hero">
       <div className="hero-container">
         {/* Section Header Indicator */}
-        <div className="hero-header-indicator">
+        <div className="hero-header-indicator hero-fade-in-1">
           <span className="hero-number">01 — FULL-STACK ARCHITECT & ENGINEER</span>
         </div>
 
         <div className="hero-grid">
           {/* Left Content */}
           <div className="hero-content">
-            <div className="status-badge">
+            <div className="status-badge hero-fade-in-2">
               <span className="status-dot"></span> Available for elite projects
             </div>
 
-            <h1 className="hero-title">
+            <h1 className="hero-title hero-fade-in-3">
               Hi, I'm <br />
               <span className="highlight">Jahongir Raxmatjonov</span>
             </h1>
 
-            <p className="hero-desc">
+            <p className="hero-desc hero-fade-in-4">
               Building scalable web applications & architecture. Crafting high-performance interfaces, robust backend APIs, and modern digital experiences with absolute precision.
             </p>
 
-            <div className="hero-actions">
+            <div className="hero-actions hero-fade-in-5">
               <a href="#projects" className="btn-primary">
                 Explore Projects
                 <svg className="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,7 +65,7 @@ const Hero = () => {
             </div>
 
             {/* Mini Metrics Bar */}
-            <div className="hero-metrics-bar">
+            <div className="hero-metrics-bar hero-fade-in-6">
               <div className="metric-item">
                 <span className="metric-value">4+</span>
                 <span className="metric-label">Years Experience</span>
@@ -84,7 +84,7 @@ const Hero = () => {
           </div>
 
           {/* Right Content: Professional Code Editor Window */}
-          <div className="hero-terminal-wrapper">
+          <div className="hero-terminal-wrapper hero-fade-in-terminal">
             <div className="terminal-window">
               <div className="terminal-header">
                 <div className="terminal-dots">

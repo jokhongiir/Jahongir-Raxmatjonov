@@ -1,5 +1,5 @@
 /* ==========================================
-   CONTACT SECTION STYLES
+   CONTACT SECTION STYLES & PROFESSIONAL ANIMATIONS
    ================================---------- */
 .contact-section {
   position: relative;
@@ -9,6 +9,20 @@
   box-sizing: border-box;
   width: 100%;
 }
+
+/* Base Scroll Animation States (Slow & Deep Fade-in) */
+.contact-section .contact-anim-1,
+.contact-section .contact-anim-2,
+.contact-section .contact-anim-3 {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Staggered Delays for smooth sequence */
+.contact-section.is-visible .contact-anim-1 { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.contact-section.is-visible .contact-anim-2 { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+.contact-section.is-visible .contact-anim-3 { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
 
 .contact-container {
   max-width: 1200px;
@@ -138,6 +152,7 @@
   font-size: 0.88rem;
   line-height: 1.6;
   text-align: left;
+  min-height: 220px;
 }
 
 .json-brace {
@@ -150,6 +165,20 @@
 
 .json-string {
   color: #34d399;
+}
+
+/* Terminal Blinking Cursor */
+.term-cursor {
+  display: inline-block;
+  color: #38bdf8;
+  font-weight: bold;
+  animation: blink-cursor 1s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
 }
 
 /* Clickable JSON Links Style */

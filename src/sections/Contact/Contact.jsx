@@ -1,13 +1,65 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Contact.css';
 
 const Contact = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  // Terminal qatorlarini ketma-ket chiqarish uchun state
+  const [displayedLines, setDisplayedLines] = useState(0);
+
+  const jsonLines = [
+    '<span class="json-brace">{</span>',
+    '  <span class="json-key">"email"</span>: <a href="mailto:raxmatjonovjahongir5@gmail.com" class="json-link"><span class="json-string">"raxmatjonovjahongir5@gmail.com"</span></a>,',
+    '  <span class="json-key">"telegram"</span>: <a href="https://t.me/jokhongiir" target="_blank" rel="noopener noreferrer" class="json-link"><span class="json-string">"@jokhongiir"</span></a>,',
+    '  <span class="json-key">"instagram"</span>: <a href="https://instagram.com/jokhongiir" target="_blank" rel="noopener noreferrer" class="json-link"><span class="json-string">"@jokhongiir"</span></a>,',
+    '  <span class="json-key">"github"</span>: <a href="https://github.com/jokhongiir" target="_blank" rel="noopener noreferrer" class="json-link"><span class="json-string">"github.com/jokhongiir"</span></a>,',
+    '  <span class="json-key">"linkedin"</span>: <a href="https://www.linkedin.com/in/jahongir-raxmatjonov-5a5743342/" target="_blank" rel="noopener noreferrer" class="json-link"><span class="json-string">"in/Jahongir_Raxmatjonov"</span></a>,',
+    '  <span class="json-key">"timezone"</span>: <span class="json-string">"UTC+5"</span>',
+    '<span class="json-brace">}</span>'
+  ];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Matnlar sekin-asta yozilib chiqish logikasi (350ms - sekinroq tezlik)
+  useEffect(() => {
+    if (!isVisible) return;
+
+    if (displayedLines < jsonLines.length) {
+      const timer = setTimeout(() => {
+        setDisplayedLines(prev => prev + 1);
+      }, 350); // Qatorlar chiqish vaqti uzaytirildi
+
+      return () => clearTimeout(timer);
+    }
+  }, [isVisible, displayedLines]);
+
   return (
-    <section className="contact-section" id="contact">
+    <section 
+      className={`contact-section ${isVisible ? 'is-visible' : ''}`} 
+      id="contact"
+      ref={sectionRef}
+    >
       <div className="contact-container">
         {/* Main Card Wrapper */}
         <div className="contact-card-wrapper">
-          <div className="contact-header">
+          <div className="contact-header contact-anim-1">
             <span className="contact-number">04 — CONTACT</span>
             <h2 className="contact-title">
               Let's build your next <span className="highlight">project together</span>?
@@ -19,7 +71,7 @@ const Contact = () => {
 
           <div className="contact-grid">
             {/* Left Side: Clickable JSON Terminal */}
-            <div className="contact-terminal">
+            <div className="contact-terminal contact-anim-2">
               <div className="terminal-header">
                 <div className="terminal-dots">
                   <span className="dot red"></span>
@@ -32,40 +84,23 @@ const Contact = () => {
               <div className="terminal-body">
                 <pre>
                   <code>
-                    <span className="json-brace">{'{'}</span>{'\n'}
-                    {'  '}<span className="json-key">"email"</span>: {' '}
-                    <a href="mailto:raxmatjonovjahongir5@gmail.com" className="json-link">
-                      <span className="json-string">"raxmatjonovjahongir5@gmail.com"</span>
-                    </a>,{'\n'}
-                    
-                    {'  '}<span className="json-key">"telegram"</span>: {' '}
-                    <a href="https://t.me/jokhongiir" target="_blank" rel="noopener noreferrer" className="json-link">
-                      <span className="json-string">"@jokhongiir"</span>
-                    </a>,{'\n'}
-                    {'  '}<span className="json-key">"instagram"</span>: {' '}
-                    <a href="https://instagram.com/jokhongiir" target="_blank" rel="noopener noreferrer" className="json-link">
-                      <span className="json-string">"@jokhongiir"</span>
-                    </a>,{'\n'}
-                    
-                    {'  '}<span className="json-key">"github"</span>: {' '}
-                    <a href="https://github.com/jokhongiir" target="_blank" rel="noopener noreferrer" className="json-link">
-                      <span className="json-string">"github.com/jokhongiir"</span>
-                    </a>,{'\n'}
-                    
-                    {'  '}<span className="json-key">"linkedin"</span>: {' '}
-                    <a href="https://www.linkedin.com/in/jahongir-raxmatjonov-5a5743342/" target="_blank" rel="noopener noreferrer" className="json-link">
-                      <span className="json-string">"in/Jahongir_Raxmatjonov"</span>
-                    </a>,{'\n'}
-                    
-                    {'  '}<span className="json-key">"timezone"</span>: <span className="json-string">"UTC+5"</span>{'\n'}
-                    <span className="json-brace">{'}'}</span>
+                    {jsonLines.slice(0, displayedLines).map((line, index) => (
+                      <div 
+                        key={index} 
+                        dangerouslySetInnerHTML={{ __html: line }}
+                        style={{ margin: 0 }}
+                      />
+                    ))}
+                    {displayedLines < jsonLines.length && (
+                      <span className="term-cursor">|</span>
+                    )}
                   </code>
                 </pre>
               </div>
             </div>
 
             {/* Right Side: Action Buttons & Status */}
-            <div className="contact-actions-wrapper">
+            <div className="contact-actions-wrapper contact-anim-3">
               <div className="contact-buttons">
                 <a 
                   href="mailto:raxmatjonovjahongir5@gmail.com" 

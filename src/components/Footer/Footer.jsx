@@ -1,14 +1,37 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [isVisible, setIsVisible] = useState(false);
+  const footerRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (footerRef.current) {
+      observer.observe(footerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <footer className="footer-section">
+    <footer 
+      className={`footer-section ${isVisible ? 'is-visible' : ''}`}
+      ref={footerRef}
+    >
       <div className="footer-container">
         {/* Top Content: Brand & Navigation Links */}
-        <div className="footer-top">
+        <div className="footer-top footer-anim-1">
           <div className="footer-brand">
             <span className="footer-logo-text">&lt;Jahongir /&gt;</span>
             <p className="footer-bio">
@@ -40,10 +63,10 @@ const Footer = () => {
         </div>
 
         {/* Divider Line */}
-        <div className="footer-divider"></div>
+        <div className="footer-divider footer-anim-2"></div>
 
         {/* Bottom Content: Copyright & System Status */}
-        <div className="footer-bottom">
+        <div className="footer-bottom footer-anim-3">
           <p className="footer-copyright">
             © {currentYear} Jahongir Raxmatjonov. All rights reserved.
           </p>

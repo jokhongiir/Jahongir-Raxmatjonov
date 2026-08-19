@@ -1,5 +1,5 @@
 /* ==========================================
-   SKILLS SECTION STYLES
+   SKILLS SECTION STYLES & SCROLL ANIMATIONS
    ================================---------- */
 .skills-section {
   position: relative;
@@ -9,6 +9,21 @@
   box-sizing: border-box;
   width: 100%;
 }
+
+/* Scroll Animation States */
+.skills-section .skills-anim-1,
+.skills-section .skills-anim-2,
+.skills-section .skills-anim-3,
+.skills-section .skills-anim-4 {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skills-section.is-visible .skills-anim-1 { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.skills-section.is-visible .skills-anim-2 { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+.skills-section.is-visible .skills-anim-3 { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+.skills-section.is-visible .skills-anim-4 { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
 
 .skills-container {
   max-width: 1200px;
@@ -60,7 +75,7 @@
   border-radius: 20px;
   padding: 32px 24px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: left;
 }
 
@@ -122,9 +137,6 @@
 
   .skill-card {
     padding: 24px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
   }
-  .skill-card {
-  padding: 24px 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-}
 }

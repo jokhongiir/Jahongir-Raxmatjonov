@@ -1,5 +1,5 @@
 /* ==========================================
-   FOOTER SECTION STYLES
+   FOOTER SECTION STYLES & SLOW PROFESSIONAL ANIMATIONS
    ================================---------- */
 .footer-section {
   position: relative;
@@ -11,6 +11,20 @@
   box-sizing: border-box;
   width: 100%;
 }
+
+/* Base Scroll Animation States (Slow & Deep Fade-in) */
+.footer-section .footer-anim-1,
+.footer-section .footer-anim-2,
+.footer-section .footer-anim-3 {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Staggered Delays for smooth sequence */
+.footer-section.is-visible .footer-anim-1 { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.footer-section.is-visible .footer-anim-2 { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+.footer-section.is-visible .footer-anim-3 { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
 
 .footer-container {
   max-width: 1200px;
@@ -73,6 +87,7 @@
   text-decoration: none;
   font-size: 0.92rem;
   transition: all 0.2s ease;
+  display: inline-block;
 }
 
 .footer-links a:hover {

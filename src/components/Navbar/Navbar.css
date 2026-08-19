@@ -23,6 +23,20 @@
   padding: 0 20px;
   box-sizing: border-box;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Professional Entry Animation (Tepadan silliq tushib kelishi) */
+  animation: navbarSlideDown 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes navbarSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .navbar-wrapper.scrolled {
@@ -37,8 +51,8 @@
   width: 100%;
   max-width: 1200px;
   background-color: var(--nav-bg);
-  backdrop-filter: blur(50px);
-  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(500px);
+  -webkit-backdrop-filter: blur(500px);
   border: 1px solid var(--nav-border);
   border-radius: 999px;
   padding: 10px 24px 10px 30px;
@@ -205,7 +219,6 @@
    7. RESPONSIVE DESIGN (MOBILE & TABLET)
    ================================---------- */
 @media (max-width: 992px) {
-  /* planshetlar uchun */
   .navbar-clock {
     padding: 4px 10px;
   }
@@ -225,11 +238,10 @@
     padding: 10px 16px;
   }
 
-  /* Mobil ekranlarda soat har doim logo va hamburger orasida ko'rinib turishi uchun */
   .navbar-clock {
     display: flex;
     padding: 4px 8px;
-    transform: scale(0.9); /* Telefonlarga ixchamroq sig'ishi uchun */
+    transform: scale(0.9);
   }
 
   .desktop-btn {
@@ -299,7 +311,6 @@
   }
 }
 
-/* Juda kichik ekranli telefonlar uchun (masalan, iPhone SE) */
 @media (max-width: 380px) {
   .navbar-logo-text {
     font-size: 1.1rem;

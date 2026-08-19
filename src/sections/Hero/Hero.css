@@ -12,13 +12,45 @@
   overflow: hidden;
   box-sizing: border-box;
   width: 100%;
-  /* background-color: #07090e; */
 }
 
 @keyframes floatGlow {
   0% { transform: translateY(0) scale(1); opacity: 0.15; }
   100% { transform: translateY(-35px) scale(1.15); opacity: 0.25; }
 }
+
+/* ==========================================
+   ENTRANCE ANIMATIONS (Kirish animatsiyalari)
+   ================================---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-fade-in-1 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.hero-fade-in-2 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.hero-fade-in-3 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+.hero-fade-in-4 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+.hero-fade-in-5 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+.hero-fade-in-6 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; }
+.hero-fade-in-terminal { animation: fadeInRight 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
 
 /* ==========================================
    3. CONTAINER & GRID LAYOUT
@@ -183,7 +215,6 @@
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(56, 189, 248, 0.2);
   border-radius: 16px;
-  /* box-shadow: 0 30px 0px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.12); */
   overflow: hidden;
   height: 460px;
   display: flex;
@@ -288,7 +319,7 @@
   display: block;
 }
 
-/* TypeScript Syntax Colors (VS Code Dark+ Style) */
+/* TypeScript Syntax Colors */
 .comment { color: #6a9955; font-style: italic; }
 .keyword { color: #c586c0; }
 .variable { color: #9cdcfe; }
@@ -296,25 +327,41 @@
 .string { color: #ce9178; }
 .property { color: #dcdcaa; }
 
-/* Typing Cursor Animation */
-.typing-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 14px;
-  background-color: #38bdf8;
-  margin-left: 2px;
-  animation: blinkCursor 0.8s infinite;
-  vertical-align: middle;
-}
-
-@keyframes blinkCursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 /* ==========================================
-   6. RESPONSIVE DESIGN
+   6. METRICS & RESPONSIVE
    ================================---------- */
+.hero-metrics-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.metric-divider {
+  width: 1px;
+  height: 30px;
+  background-color: var(--border-color);
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     flex-direction: column;
@@ -350,36 +397,4 @@
   .btn-secondary {
     width: 100%;
   }
-}
-/* Mini Metrics Bar Styling */
-.hero-metrics-bar {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-color);
-}
-
-.metric-item {
-  display: flex;
-  flex-direction: column;
-}
-
-.metric-value {
-  font-family: var(--font-mono);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.metric-label {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.metric-divider {
-  width: 1px;
-  height: 30px;
-  background-color: var(--border-color);
 }

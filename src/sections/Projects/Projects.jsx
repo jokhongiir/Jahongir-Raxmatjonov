@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Projects.css';
 import eduerp from '../../assets/eduerp.png';
 import cbts from '../../assets/cbts.png';
@@ -6,6 +6,27 @@ import levelcheck from '../../assets/levelcheck.png';
 import staffms from '../../assets/staffms.png';
 
 const Projects = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   const projectsData = [
     {
       id: 1,
@@ -50,10 +71,14 @@ const Projects = () => {
   ];
 
   return (
-    <section className="projects-section" id="projects">
+    <section 
+      className={`projects-section ${isVisible ? 'is-visible' : ''}`} 
+      id="projects"
+      ref={sectionRef}
+    >
       <div className="projects-container">
         {/* Section Header */}
-        <div className="projects-header">
+        <div className="projects-header projects-anim-1">
           <span className="projects-number">03 — PROJECTS</span>
           <h2 className="projects-title">
             Featured <span className="highlight">Works</span>
@@ -62,8 +87,11 @@ const Projects = () => {
 
         {/* Projects Grid */}
         <div className="projects-grid">
-          {projectsData.map((project) => (
-            <div className="project-card" key={project.id}>
+          {projectsData.map((project, index) => (
+            <div 
+              className={`project-card projects-anim-${index + 2}`} 
+              key={project.id}
+            >
               {/* Window Header */}
               <div className="project-window-header">
                 <div className="window-dots">
@@ -94,8 +122,8 @@ const Projects = () => {
                 <p className="project-desc">{project.description}</p>
                 
                 <div className="project-tags">
-                  {project.tags.map((tag, index) => (
-                    <span className="project-tag" key={index}>{tag}</span>
+                  {project.tags.map((tag, tagIndex) => (
+                    <span className="project-tag" key={tagIndex}>{tag}</span>
                   ))}
                 </div>
               </div>
