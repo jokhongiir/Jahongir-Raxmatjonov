@@ -37,8 +37,8 @@
   width: 100%;
   max-width: 1200px;
   background-color: var(--nav-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
   border: 1px solid var(--nav-border);
   border-radius: 999px;
   padding: 10px 24px 10px 30px;
