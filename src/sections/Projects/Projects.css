@@ -22,7 +22,7 @@
 }
 
 .projects-number {
-  font-family: var(--font-mono, 'Fira Code', monospace);
+  font-family: var(--font-mono, "Fira Code", monospace);
   font-size: 0.85rem;
   font-weight: 600;
   color: #38bdf8;
@@ -92,9 +92,15 @@
   border-radius: 50%;
 }
 
-.dot.red { background-color: #ff5f56; }
-.dot.yellow { background-color: #ffbd2e; }
-.dot.green { background-color: #27c93f; }
+.dot.red {
+  background-color: #ff5f56;
+}
+.dot.yellow {
+  background-color: #ffbd2e;
+}
+.dot.green {
+  background-color: #27c93f;
+}
 
 .window-title {
   position: absolute;
@@ -102,7 +108,7 @@
   transform: translateX(-50%);
   color: #94a3b8;
   font-size: 0.85rem;
-  font-family: var(--font-mono, 'Fira Code', monospace);
+  font-family: var(--font-mono, "Fira Code", monospace);
   font-weight: 500;
 }
 
@@ -112,7 +118,7 @@
   font-size: 0.72rem;
   padding: 3px 8px;
   border-radius: 6px;
-  font-family: var(--font-mono, 'Fira Code', monospace);
+  font-family: var(--font-mono, "Fira Code", monospace);
   font-weight: 600;
 }
 
@@ -207,7 +213,7 @@
 }
 
 .project-tag {
-  font-family: var(--font-mono, 'Fira Code', monospace);
+  font-family: var(--font-mono, "Fira Code", monospace);
   font-size: 0.78rem;
   font-weight: 500;
   background-color: rgba(255, 255, 255, 0.03);
@@ -232,6 +238,9 @@
 }
 
 @media (max-width: 640px) {
+  .project-badge {
+    display: none;
+  }
   .projects-section {
     padding: 70px 16px;
   }
