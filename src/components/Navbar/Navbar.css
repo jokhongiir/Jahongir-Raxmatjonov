@@ -1,0 +1,314 @@
+/* ==========================================
+   1. NAVBAR VARIABLES & BASE STYLES
+   ================================---------- */
+:root {
+  --nav-bg: rgba(11, 15, 25, 0.75);
+  --nav-bg-scrolled: rgba(11, 15, 25, 0.92);
+  --nav-border: rgba(255, 255, 255, 0.09);
+  --nav-text: #94a3b8;
+  --nav-text-hover: #ffffff;
+  --nav-accent: #38bdf8;
+  --nav-accent-hover: #0ea5e9;
+  --font-mono: 'Fira Code', monospace;
+}
+
+.navbar-wrapper {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-wrapper.scrolled {
+  top: 16px;
+}
+
+/* ==========================================
+   2. FLOATING CONTAINER
+   ================================---------- */
+.floating-navbar {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--nav-border);
+  border-radius: 999px;
+  padding: 10px 24px 10px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.navbar-wrapper.scrolled .floating-navbar {
+  background-color: var(--nav-bg-scrolled);
+  border-color: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.1);
+}
+
+/* ==========================================
+   3. LOGO STYLING
+   ================================---------- */
+.nav-logo {
+  cursor: pointer;
+  display: inline-block;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.navbar-logo-text {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 50%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.2s ease;
+}
+
+.nav-logo:hover .navbar-logo-text {
+  opacity: 0.85;
+}
+
+/* ==========================================
+   4. LIVE CLOCK STYLING
+   ================================---------- */
+.navbar-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.clock-dot {
+  width: 7px;
+  height: 7px;
+  background-color: #27c93f;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(39, 201, 63, 0.6);
+  animation: pulse-dot 2s infinite;
+}
+
+.clock-text {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  letter-spacing: 0.5px;
+}
+
+.clock-text small {
+  color: #64748b;
+  font-size: 0.72rem;
+  margin-left: 4px;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* ==========================================
+   5. NAVIGATION LINKS & HOVER EFFECTS
+   ================================---------- */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--nav-text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nav-accent), #60a5fa);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+.nav-links a:hover {
+  color: var(--nav-text-hover);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================
+   6. BUTTONS & HAMBURGER STYLING
+   ================================---------- */
+.nav-btn {
+  background: linear-gradient(135deg, var(--nav-accent) 0%, var(--nav-accent-hover) 100%);
+  color: #07090e;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.5);
+}
+
+.mobile-btn {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 6px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   7. RESPONSIVE DESIGN (MOBILE & TABLET)
+   ================================---------- */
+@media (max-width: 992px) {
+  /* planshetlar uchun */
+  .navbar-clock {
+    padding: 4px 10px;
+  }
+  .clock-text {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-wrapper {
+    top: 16px;
+    padding: 0 16px;
+  }
+  
+  .floating-navbar {
+    border-radius: 20px;
+    padding: 10px 16px;
+  }
+
+  /* Mobil ekranlarda soat har doim logo va hamburger orasida ko'rinib turishi uchun */
+  .navbar-clock {
+    display: flex;
+    padding: 4px 8px;
+    transform: scale(0.9); /* Telefonlarga ixchamroq sig'ishi uchun */
+  }
+
+  .desktop-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 100%;
+    background-color: rgba(11, 15, 25, 0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--nav-border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    opacity: 0;
+    transform: translateY(-15px);
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .mobile-btn {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    text-align: center;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+  }
+}
+
+/* Juda kichik ekranli telefonlar uchun (masalan, iPhone SE) */
+@media (max-width: 380px) {
+  .navbar-logo-text {
+    font-size: 1.1rem;
+  }
+  .clock-text {
+    font-size: 0.68rem;
+  }
+  .navbar-clock {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+}
