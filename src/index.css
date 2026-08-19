@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap');
 
 :root {
   --bg-primary: #07090e;
@@ -38,4 +39,45 @@ html, body, #root {
   flex-direction: column;
   position: relative;
   overflow-x: hidden;
+}
+
+/* ==========================================
+   GLOBAL GLOW BACKGROUND (Barcha section'lar uchun)
+   ================================---------- */
+.global-glow-bg {
+  position: fixed; /* MUHIM: absolute o'rniga fixed, shunda sahifa pastga aylanganda ham shoular joyida qoladi */
+  inset: 0;
+  pointer-events: none;
+  z-index: 0; /* Kontent ostida turishi uchun */
+  overflow: hidden;
+}
+
+.glow-circle {
+  position: absolute;
+  filter: blur(140px);
+  border-radius: 50%;
+  opacity: 0.18;
+}
+
+.glow-1 {
+  top: 10%;
+  left: 10%;
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  animation: floatGlow 8s ease-in-out infinite alternate;
+}
+
+.glow-2 {
+  bottom: 10%;
+  right: 10%;
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  animation: floatGlow 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatGlow {
+  0% { transform: translateY(0) scale(1); opacity: 0.12; }
+  100% { transform: translateY(-40px) scale(1.15); opacity: 0.22; }
 }

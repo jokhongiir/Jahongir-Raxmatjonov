@@ -248,4 +248,7 @@
   .project-window-body {
     padding: 18px;
   }
+  .project-card {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  }
 }

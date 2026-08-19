@@ -6,19 +6,26 @@ import Skills from './sections/Skills/Skills';
 import Projects from './sections/Projects/Projects';
 import Contact from './sections/Contact/Contact';
 import Footer from './components/Footer/Footer';
+import './index.css';
 
 function App() {
   return (
     <div className="portfolio-wrapper">
+      {/* Butun sahifa (barcha section'lar) bo'ylab ishlaydigan yorug'lik shoulari */}
+      <div className="global-glow-bg">
+        <div className="glow-circle glow-1"></div>
+        <div className="glow-circle glow-2"></div>
+      </div>
+
       <Navbar />
       <main>
         <Hero />
-        <About/>
-        <Skills/>
-        <Projects/>
-        <Contact/>
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
       </main>
-      <Footer/>
+      <Footer />
     </div>
   );
 }
