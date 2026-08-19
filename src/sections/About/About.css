@@ -268,7 +268,7 @@
 
 @media (max-width: 640px) {
   .terminal-window {
-    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.8);
   }
   .about-cards-grid {
     grid-template-columns: 1fr;
