@@ -47,7 +47,7 @@ const Hero = () => {
 
             <h1 className="hero-title hero-fade-in-3">
               Hi, I'm <br />
-              <span className="highlight">Jahongir Raxmatjonovvvvv</span>
+              <span className="highlight">Jahongir Raxmatjonov</span>
             </h1>
 
             <p className="hero-desc hero-fade-in-4">
