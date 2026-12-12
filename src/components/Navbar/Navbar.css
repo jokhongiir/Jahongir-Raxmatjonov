@@ -6,7 +6,7 @@
   --nav-text-hover: #ffffff;
   --nav-accent: #38bdf8;
   --nav-accent-hover: #0ea5e9;
-  --font-mono: 'Fira Code', monospace;
+  --font-mono: "Fira Code", monospace;
 }
 
 .navbar-wrapper {
@@ -58,7 +58,9 @@
 .navbar-wrapper.scrolled .floating-navbar {
   background-color: var(--nav-bg-scrolled);
   border-color: rgba(56, 189, 248, 0.25);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.1);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(56, 189, 248, 0.1);
 }
 
 .nav-logo {
@@ -116,14 +118,20 @@
 }
 
 @keyframes pulse-dot {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.2); opacity: 1; }
-  100% { transform: scale(0.95); opacity: 0.8; }
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
 }
 
-/* ==========================================
-   5. NAVIGATION LINKS & HOVER EFFECTS
-   ================================---------- */
 .nav-links {
   display: flex;
   gap: 32px;
@@ -140,7 +148,7 @@
 }
 
 .nav-links a::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -4px;
   left: 0;
@@ -159,11 +167,12 @@
   width: 100%;
 }
 
-/* ==========================================
-   6. BUTTONS & HAMBURGER STYLING
-   ================================---------- */
 .nav-btn {
-  background: linear-gradient(135deg, var(--nav-accent) 0%, var(--nav-accent-hover) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--nav-accent) 0%,
+    var(--nav-accent-hover) 100%
+  );
   color: #07090e;
   border: none;
   padding: 10px 24px;
@@ -201,9 +210,6 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ==========================================
-   7. RESPONSIVE DESIGN (MOBILE & TABLET)
-   ================================---------- */
 @media (max-width: 992px) {
   .navbar-clock {
     padding: 4px 10px;
@@ -218,7 +224,7 @@
     top: 16px;
     padding: 0 16px;
   }
-  
+
   .floating-navbar {
     border-radius: 20px;
     padding: 10px 16px;
