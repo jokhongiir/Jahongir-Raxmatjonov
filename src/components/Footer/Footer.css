@@ -3,8 +3,8 @@
    ================================---------- */
 .footer-section {
   position: relative;
-  background-color: rgba(7, 10, 17, 0.8);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  /* background-color: rgba(7, 10, 17, 0.8); */
+  /* border-top: 1px solid rgba(255, 255, 255, 0.08); */
   color: #e2e8f0;
   padding: 80px 24px 40px 24px;
   overflow: hidden;
