@@ -1,22 +1,64 @@
-import React, { useState, useEffect } from 'react';
-import './Hero.css';
+import React, { useState, useEffect } from "react";
+import "./Hero.css";
 
 const Hero = () => {
   const codeLines = [
-    <span className="comment" key="l1">// Core Architecture & System Spec</span>,
-    <span key="l2"><span className="keyword">import</span> &#123; <span className="type">Engineer</span>, <span className="type">Architecture</span> &#125; <span className="keyword">from</span> <span className="string">"@jahongir/core"</span>;</span>,
+    <span className="comment" key="l1">
+      // Core Architecture & System Spec
+    </span>,
+    <span key="l2">
+      <span className="keyword">import</span> &#123;{" "}
+      <span className="type">Engineer</span>,{" "}
+      <span className="type">Architecture</span> &#125;{" "}
+      <span className="keyword">from</span>{" "}
+      <span className="string">"@jahongir/core"</span>;
+    </span>,
     <span key="l3"></span>,
-    <span key="l4"><span className="keyword">const</span> <span className="variable">architect</span>: <span className="type">Engineer</span> = <span className="keyword">new</span> <span className="type">Engineer</span>(&#123;</span>,
-    <span key="l5">{'  '}name: <span className="string">"Jahongir Raxmatjonov"</span>,</span>,
-    <span key="l6">{'  '}specialization: <span className="string">"Full-Stack Systems"</span>,</span>,
-    <span key="l7">{'  '}stack: [<span className="string">"React"</span>, <span className="string">"TypeScript"</span>, <span className="string">"Node.js"</span>, <span className="string">"Supabase"</span>],</span>,
-    <span key="l8">{'  '}focus: <span className="string">"Scalability & High Performance"</span>,</span>,
+    <span key="l4">
+      <span className="keyword">const</span>{" "}
+      <span className="variable">architect</span>:{" "}
+      <span className="type">Engineer</span> ={" "}
+      <span className="keyword">new</span>{" "}
+      <span className="type">Engineer</span>(&#123;
+    </span>,
+    <span key="l5">
+      {"  "}name: <span className="string">"Jahongir Raxmatjonov"</span>,
+    </span>,
+    <span key="l6">
+      {"  "}specialization: <span className="string">"Full-Stack Systems"</span>
+      ,
+    </span>,
+    <span key="l7">
+      {"  "}stack: [<span className="string">"React"</span>,{" "}
+      <span className="string">"TypeScript"</span>,{" "}
+      <span className="string">"Node.js"</span>,{" "}
+      <span className="string">"SQL"</span>,{" "}
+      <span className="string">"SQLite"</span>,{" "}
+      <span className="string">"MySQL"</span>,{" "}
+      <span className="string">"Supabase"</span>],
+    </span>,
+    <span key="l8">
+      {"  "}focus:{" "}
+      <span className="string">"Scalability & High Performance"</span>,
+    </span>,
     <span key="l9">&#125;);</span>,
     <span key="l10"></span>,
-    <span key="l11"><span className="keyword">export async function</span> <span className="property">initializeApp</span>() &#123;</span>,
-    <span key="l12">{'  '}<span className="keyword">await</span> <span className="variable">architect</span>.<span className="property">buildScalableSystems</span>();</span>,
-    <span key="l13">{'  '}<span className="keyword">return</span> <span className="string">"Status: Production Ready 🚀"</span>;</span>,
-    <span key="l14">&#125;</span>
+    <span key="l11">
+      <span className="keyword">export async function</span>{" "}
+      <span className="property">initializeApp</span>() &#123;
+    </span>,
+    <span key="l12">
+      {"  "}
+      <span className="keyword">await</span>{" "}
+      <span className="variable">architect</span>.
+      <span className="property">buildScalableSystems</span>();
+    </span>,
+    <span key="l13">
+      {"  "}
+      <span className="keyword">return</span>{" "}
+      <span className="string">"Status: Production Ready 🚀"</span>;
+    </span>,
+    <span key="l14">&#125;</span>,
   ];
 
   const [visibleLines, setVisibleLines] = useState(0);
@@ -24,7 +66,7 @@ const Hero = () => {
   useEffect(() => {
     if (visibleLines < codeLines.length) {
       const timer = setTimeout(() => {
-        setVisibleLines(prev => prev + 1);
+        setVisibleLines((prev) => prev + 1);
       }, 140);
       return () => clearTimeout(timer);
     }
@@ -35,7 +77,9 @@ const Hero = () => {
       <div className="hero-container">
         {/* Section Header Indicator */}
         <div className="hero-header-indicator hero-fade-in-1">
-          <span className="hero-number">01 — FULL-STACK ARCHITECT & ENGINEER</span>
+          <span className="hero-number">
+            01 — FULL-STACK ARCHITECT & ENGINEER
+          </span>
         </div>
 
         <div className="hero-grid">
@@ -51,17 +95,31 @@ const Hero = () => {
             </h1>
 
             <p className="hero-desc hero-fade-in-4">
-              Building scalable web applications & architecture. Crafting high-performance interfaces, robust backend APIs, and modern digital experiences with absolute precision.
+              Building scalable web applications & architecture. Crafting
+              high-performance interfaces, robust backend APIs, and modern
+              digital experiences with absolute precision.
             </p>
 
             <div className="hero-actions hero-fade-in-5">
               <a href="#projects" className="btn-primary">
                 Explore Projects
-                <svg className="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <svg
+                  className="btn-icon"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
                 </svg>
               </a>
-              <a href="#contact" className="btn-secondary">Let's Talk</a>
+              <a href="#contact" className="btn-secondary">
+                Let's Talk
+              </a>
             </div>
 
             {/* Mini Metrics Bar */}
@@ -100,7 +158,10 @@ const Hero = () => {
                   {/* Qator raqamlari */}
                   <div className="line-numbers">
                     {codeLines.map((_, i) => (
-                      <span key={i} className={i < visibleLines ? "visible-line-num" : ""}>
+                      <span
+                        key={i}
+                        className={i < visibleLines ? "visible-line-num" : ""}
+                      >
                         {i + 1}
                       </span>
                     ))}
