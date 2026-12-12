@@ -141,7 +141,6 @@
   color: #cbd5e1;
 }
 
-/* Responsive Media Queries */
 @media (max-width: 900px) {
   .footer-top {
     grid-template-columns: 1fr;

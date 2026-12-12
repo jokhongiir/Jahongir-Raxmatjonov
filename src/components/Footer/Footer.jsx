@@ -30,7 +30,6 @@ const Footer = () => {
       ref={footerRef}
     >
       <div className="footer-container">
-        {/* Top Content: Brand & Navigation Links */}
         <div className="footer-top footer-anim-1">
           <div className="footer-brand">
             <span className="footer-logo-text">&lt;Jahongir /&gt;</span>
