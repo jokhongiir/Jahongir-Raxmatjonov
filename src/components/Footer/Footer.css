@@ -90,7 +90,6 @@
   transform: translateX(4px);
 }
 
-/* Divider */
 .footer-divider {
   width: 100%;
   height: 1px;
@@ -98,7 +97,6 @@
   margin-bottom: 30px;
 }
 
-/* Bottom Bar */
 .footer-bottom {
   display: flex;
   align-items: center;
