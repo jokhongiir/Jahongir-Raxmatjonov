@@ -83,7 +83,6 @@ const Hero = () => {
         </div>
 
         <div className="hero-grid">
-          {/* Left Content */}
           <div className="hero-content">
             <div className="status-badge hero-fade-in-2">
               <span className="status-dot"></span> Available for elite projects
