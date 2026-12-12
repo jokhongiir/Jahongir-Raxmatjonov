@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import './Footer.css';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
   const [isVisible, setIsVisible] = useState(false);
   const footerRef = useRef(null);
 
@@ -64,7 +63,7 @@ const Footer = () => {
         <div className="footer-divider footer-anim-2"></div>
         <div className="footer-bottom footer-anim-3">
           <p className="footer-copyright">
-            © {currentYear} Jahongir Raxmatjonov. All rights reserved.
+            © <time suppressHydrationWarning>{new Date().getFullYear()}</time> Jahongir Raxmatjonov. All rights reserved.
           </p>
           
           <div className="footer-status">

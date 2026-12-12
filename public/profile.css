@@ -1,0 +1,17 @@
+html {
+  background: radial-gradient(ellipse at top right, #102b44, transparent 55%), #07090e;
+  color: #f8fafc;
+  font: 110%/1.6 system-ui, sans-serif;
+}
+body { max-width: 58rem; margin: auto; padding: 1.5rem 6vw 4rem; }
+nav, footer { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+nav { justify-content: end; font-size: .9rem; }
+a, strong { color: #7dd3fc; text-underline-offset: .25em; }
+a:hover, [aria-current] { color: white; }
+header { margin: 4rem 0 3rem; max-width: 46rem; }
+h1 { font-size: clamp(1.8rem, 6vw, 4rem); line-height: 1.12; margin: .4em 0; }
+h2 { margin-top: 2rem; }
+h3, p { margin: 0; }
+p { margin-top: .7rem; color: #c0cde0; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; }
+article { padding: 1.4rem; background: #101824; border: 1px solid #22334a; border-radius: 1rem; }

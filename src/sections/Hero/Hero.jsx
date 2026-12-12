@@ -95,10 +95,14 @@ const Hero = () => {
             </h1>
 
             <p className="hero-desc hero-fade-in-4">
-              Building scalable web applications & architecture. Crafting
-              high-performance interfaces, robust backend APIs, and modern
-              digital experiences with absolute precision.
+              I’m a full-stack web developer building education platforms, IELTS
+              testing tools and staff dashboards with React, Node.js and PostgreSQL.
             </p>
+
+            <nav className="profile-languages" aria-label="Portfolio languages">
+              <a href="/uz/" lang="uz" hrefLang="uz">O‘zbekcha</a>
+              <a href="/ru/" lang="ru" hrefLang="ru">Русский</a>
+            </nav>
 
             <div className="hero-actions hero-fade-in-5">
               <a href="#projects" className="btn-primary">

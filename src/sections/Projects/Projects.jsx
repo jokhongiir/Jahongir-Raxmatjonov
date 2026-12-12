@@ -105,9 +105,9 @@ const Projects = () => {
 
               {/* Project Image Preview */}
               <div className="project-image-container">
-                <img src={project.image} alt={project.title} className="project-img" />
+                <img src={project.image} alt={`${project.title} — ${project.badge} interface`} loading="lazy" decoding="async" className="project-img" />
                 <div className="project-overlay">
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="project-link-btn">
+                  <a href={project.liveUrl} aria-label={`View ${project.title} project`} target="_blank" rel="noopener noreferrer" className="project-link-btn">
                     <span>View Project</span>
                     <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
