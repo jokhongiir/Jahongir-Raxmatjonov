@@ -61,10 +61,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Divider Line */}
         <div className="footer-divider footer-anim-2"></div>
-
-        {/* Bottom Content: Copyright & System Status */}
         <div className="footer-bottom footer-anim-3">
           <p className="footer-copyright">
             © {currentYear} Jahongir Raxmatjonov. All rights reserved.
