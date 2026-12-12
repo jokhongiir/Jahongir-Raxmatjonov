@@ -99,10 +99,10 @@ const Hero = () => {
               testing tools and staff dashboards with React, Node.js and PostgreSQL.
             </p>
 
-            <nav className="profile-languages" aria-label="Portfolio languages">
+            {/* <nav className="profile-languages" aria-label="Portfolio languages">
               <a href="/uz/" lang="uz" hrefLang="uz">O‘zbekcha</a>
               <a href="/ru/" lang="ru" hrefLang="ru">Русский</a>
-            </nav>
+            </nav> */}
 
             <div className="hero-actions hero-fade-in-5">
               <a href="#projects" className="btn-primary">
