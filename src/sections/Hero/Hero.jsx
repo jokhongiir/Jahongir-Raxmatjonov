@@ -56,7 +56,7 @@ const Hero = () => {
     <span key="l13">
       {"  "}
       <span className="keyword">return</span>{" "}
-      <span className="string">"Status: Production Ready 🚀"</span>;
+      <span className="string">"Status: Production Ready"</span>;
     </span>,
     <span key="l14">&#125;</span>,
   ];
