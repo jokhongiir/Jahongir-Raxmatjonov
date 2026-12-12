@@ -20,8 +20,6 @@
   padding: 0 20px;
   box-sizing: border-box;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
-  /* Professional Entry Animation (Tepadan silliq tushib kelishi) */
   animation: navbarSlideDown 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
