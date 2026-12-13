@@ -166,7 +166,6 @@ const Hero = () => {
                       </span>
                     ))}
                   </div>
-                  {/* Rangli kodlar bloki */}
                   <div className="code-content">
                     <pre>
                       <code>
