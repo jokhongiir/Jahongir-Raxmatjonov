@@ -125,7 +125,6 @@ const Hero = () => {
               </a>
             </div>
 
-            {/* Mini Metrics Bar */}
             <div className="hero-metrics-bar hero-fade-in-6">
               <div className="metric-item">
                 <span className="metric-value">4+</span>
@@ -144,7 +143,6 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Content: Professional Code Editor Window */}
           <div className="hero-terminal-wrapper hero-fade-in-terminal">
             <div className="terminal-window">
               <div className="terminal-header">
@@ -158,7 +156,6 @@ const Hero = () => {
               </div>
               <div className="terminal-body">
                 <div className="code-editor-layout">
-                  {/* Qator raqamlari */}
                   <div className="line-numbers">
                     {codeLines.map((_, i) => (
                       <span
